@@ -1,4 +1,5 @@
 # Constructive Lorentzian Quantum Gravity as a Flowed Effective Field Theory
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885686.svg)](https://doi.org/10.5281/zenodo.24885686)
 
 **Author:** Deepak Kumar (`Deepak5011`)  
 **Subject Classification:** `hep-th` (Primary), `math-ph`, `gr-qc`
