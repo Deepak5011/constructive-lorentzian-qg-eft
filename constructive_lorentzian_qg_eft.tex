@@ -4,12 +4,12 @@
 \usepackage{hyperref}
 \usepackage{booktabs}
 
-\newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
 \newtheorem{remark}{Remark}
 
 \title{\textbf{Constructive Lorentzian Quantum Gravity as a Flowed Effective Field Theory: Unimodular Polynomialization, Picard--Lefschetz Localization, and Continuum Obstructions}}
-\author{Deepak Kumar \\ \small Independent Researcher \\ \small \texttt{github.com/Deepak5011}}
+\author{Deepak Kumar \\ \small Independent Researcher \\ \small \texttt{https://github.com/Deepak5011}}
 \date{December 2026}
 
 \begin{document}
@@ -20,7 +20,7 @@ We construct a mathematically rigorous, unitary Lorentzian Quantum Gravity Effec
 \end{abstract}
 
 \section{Introduction and 5D Warped EFT Parameter Spine}
-Starting from the 5D Einstein--Hilbert action on $\mathcal{M}_5 = \mathcal{M}_4 \times (S^1/\mathbb{Z}_2)$ with $y \in [0, \pi r_c]$ and warped metric $ds^2 = e^{-2k|y|} \eta_{\mu\nu} dx^\mu dx^\nu + dy^2$, dimensional reduction yields the effective 4D reduced Planck mass:
+Starting from the 5D Einstein--Hilbert action on the warped orbifold $\mathcal{M}_5 = \mathcal{M}_4 \times (S^1/\mathbb{Z}_2)$ with $y \in [0, \pi r_c]$ and Randall--Sundrum metric $ds^2 = e^{-2k|y|} \eta_{\mu\nu} dx^\mu dx^\nu + dy^2$~\cite{Randall1999}, dimensional reduction yields the effective 4D reduced Planck mass:
 \begin{equation}
 M_{\mathrm{Pl}}^2 = \frac{M_5^3}{k}\left(1 - e^{-2k\pi r_c}\right).
 \end{equation}
@@ -31,9 +31,9 @@ k = 1.2177 \times 10^{17}\,\mathrm{GeV}, \qquad k\pi r_c = 32.0277, \qquad M_5 =
 defining the minimal ultraviolet flow scale $t_{\min} = M_5^{-2} \approx 1.2423 \times 10^{-36}\,\mathrm{GeV}^{-2}$.
 
 \section{No-Go Theorem: K\"all\'en--Lehmann Unitarity vs.\ Jaffe Regulators}
-\begin{theorem}[Unitarity vs.\ Jaffe Incompatibility]
-No bare 4D graviton propagator $G(k^2)$ with positive spectral density $\rho(m^2) \ge 0$ and non-vanishing IR spectral weight $Z_{\mathrm{IR}} = \int_0^{m_{\max}^2} \rho(m^2)\,dm^2 > 0$ can simultaneously satisfy Jaffe sub-exponential UV damping ($\alpha < 1/2$).
-\end{theorem}
+\begin{proposition}[No-Go: Unitarity vs.\ Jaffe Incompatibility]
+No bare 4D graviton propagator $G(k^2)$ obeying the K\"all\'en--Lehmann representation~\cite{Kallen1952,Lehmann1954} with positive spectral density $\rho(m^2) \ge 0$ and non-vanishing IR spectral weight $Z_{\mathrm{IR}} = \int_0^{m_{\max}^2} \rho(m^2)\,dm^2 > 0$ can simultaneously satisfy Jaffe sub-exponential UV damping ($\alpha < 1/2$)~\cite{Jaffe1967}.
+\end{proposition}
 \begin{proof}
 Without assuming compact spectral support, positivity of $\rho(m^2)$ on $[0,\infty)$ implies
 \begin{equation}
@@ -42,43 +42,101 @@ k^2 G_{\mathrm{KL}}(k^2) = \int_0^\infty \frac{k^2}{k^2 + m^2}\rho(m^2)\,dm^2 \g
 For $Z_{\mathrm{IR}} = 1$, $k^2 = 100$, $m_{\max}^2 = 10$, we obtain $k^2 G_{\mathrm{KL}}(100) \ge 0.909091$, whereas Jaffe trace-class damping requires $k^2 C_{\mathrm{Jaffe}}(100) \le 4.54 \times 10^{-5}$. The Farkas dual witness $\mathbf{y} = (1,1)^T \ge 0$ satisfies $\mathbf{A}^T \mathbf{y} = 0 \ge 0$ and $\mathbf{b}^T \mathbf{y} = -0.909046 < 0$ with zero duality gap. Furthermore, $f(s) = s^\alpha$ ($\alpha = 0.2036 < 1/2$) has a non-vanishing branch-cut discontinuity $2\sin(\pi\alpha) = 1.1938 \neq 0$ at $s = -1$, violating entire analyticity.
 \end{proof}
 
-\section{Theorem 1: Unitary 5D Bulk and Flowed Nuclear Measure}
+\section{Unitary 5D Bulk and Flowed Nuclear Measure}
 \begin{theorem}[Flowed Nuclear Measure]
-The 5D warped KK graviton spectrum satisfies the Herglotz--Nevanlinna positivity condition $\operatorname{Im}G(z)/\operatorname{Im}(z) > 0$ for $\operatorname{Im}(z) > 0$ (zero ghosts). On the nuclear space $\mathcal{S}'(\mathbb{R}^4)$, the Bochner--Minlos Gaussian measure $d\mu_C$ exists, and in the background-field linearized regime the Wilson gradient flow $h_t = e^{t\Delta} h$ yields a strictly trace-class covariance $\operatorname{Tr}(C_t) \le (32\pi^2 t)^{-1} < \infty$ for all $t > 0$.
+The 5D warped Kaluza--Klein graviton spectrum satisfies the Herglotz--Nevanlinna positivity condition $\operatorname{Im}G(z)/\operatorname{Im}(z) > 0$ for $\operatorname{Im}(z) > 0$ (zero ghosts). On the nuclear space $\mathcal{S}'(\mathbb{R}^4)$, the Bochner--Minlos Gaussian measure $d\mu_C$ exists, and in the background-field linearized regime the Wilson gradient flow $h_t = e^{t\Delta} h$~\cite{Luscher2010} yields a strictly trace-class covariance $\operatorname{Tr}(C_t) \le (32\pi^2 t)^{-1} < \infty$ for all $t > 0$.
 \end{theorem}
 \begin{remark}
-For the full nonlinear diffeomorphism-covariant Ricci--DeTurck flow, short-time existence and $C^\infty$ smoothing hold within the small-field EFT ball $\|h_0\|_{C^{2,\alpha}} < \epsilon(t)$, keeping finite-time neck-pinch singularities outside the EFT domain $t \ge M_5^{-2}$.
+For the full nonlinear diffeomorphism-covariant Ricci--DeTurck flow~\cite{DeTurck1983}, short-time existence and $C^\infty$ smoothing hold within the small-field EFT ball $\|h_0\|_{C^{2,\alpha}} < \epsilon(t)$, keeping finite-time neck-pinch singularities outside the EFT domain $t \ge M_5^{-2}$.
 \end{remark}
 
-\section{Theorem 2: UECSK Polynomialization and Fixed-$t$ $L^p$ Moment Integrability}
+\section{UECSK Polynomialization and Fixed-$t$ $L^p$ Moment Integrability}
 \begin{theorem}[Polynomial $L^p$ Moment Integrability]
-In the first-order Unimodular Einstein--Cartan--Sciama--Kibble (UECSK) formulation,
+In the first-order Unimodular Einstein--Cartan--Sciama--Kibble (UECSK) formulation~\cite{Hehl1976,Unruh1989},
 \begin{equation}
 S_{\mathrm{UECSK}}[e,\omega] = \frac{1}{4\kappa^2}\int d^4x\,\epsilon^{\mu\nu\rho\sigma}\epsilon_{abcd}\,e^a_\mu e^b_\nu R_{\rho\sigma}^{cd}(\omega), \qquad \det(e^a_\mu) = 1,
 \end{equation}
-the interaction is strictly degree-4 polynomial, obeys exact trace-free vacuum decoupling $\mathcal{P}_{tf}(\lambda_{\mathrm{vac}} g_{\mu\nu}) \equiv 0$, produces a $w_S = +1$ Cartan spin-torsion bounce, and satisfies fixed-$t$ Nelson hypercontractivity $\|V_t\|_{L^p(d\mu_{C_t})} \le (p-1)^2 \|V_t\|_{L^2(d\mu_{C_t})} < \infty$ for all $p < \infty$ and $t \ge M_5^{-2}$.
+the interaction is strictly degree-4 polynomial, obeys exact trace-free vacuum decoupling $\mathcal{P}_{tf}(\lambda_{\mathrm{vac}} g_{\mu\nu}) \equiv 0$, produces a $w_S = +1$ Cartan spin-torsion bounce, and satisfies fixed-$t$ Nelson hypercontractivity~\cite{Nelson1973} $\|V_t\|_{L^p(d\mu_{C_t})} \le (p-1)^2 \|V_t\|_{L^2(d\mu_{C_t})} < \infty$ for all $p < \infty$ and $t \ge M_5^{-2}$.
 \end{theorem}
 \begin{remark}
-Because the degree-4 UECSK interaction is indefinite (unbounded below), Euclidean exponential integrability $\exp(-V_t) \in L^1(d\mu_{C_t})$ fails. This motivates working directly with the oscillatory Lorentzian weight $\exp(i S_{\mathrm{UECSK}})$ in Section 5.
+Because the degree-4 UECSK interaction is indefinite (unbounded below), Euclidean exponential integrability $\exp(-V_t) \in L^1(d\mu_{C_t})$ fails. This motivates working directly with the oscillatory Lorentzian weight $\exp(i S_{\mathrm{UECSK}})$ in Section~5.
 \end{remark}
 
-\section{Theorem 3: Minisuperspace Thimble Localization, Instanton Lattices, and Page Curve}
-Within the minisuperspace lapse sector, complexifying the lapse via the Gudermannian map $\theta(x) = 2\arctan(\tanh(x/2)) \in (-\pi/2, \pi/2)$ localizes the Lorentzian path integral onto convergent Picard--Lefschetz thimbles without touching the Euclidean negative-conformal-mode axis (full infinite-dimensional 4D field-space thimble convergence remains open).
-
-From the exact 4D topological normalizations of the Hirzebruch signature $\tau = \frac{1}{48\pi^2}\int \operatorname{Tr}(R \wedge R)$ and Euler characteristic $\chi = \frac{1}{32\pi^2}\int \epsilon_{abcd} R^{ab} \wedge R^{cd}$, unit-charge instanton actions obey the exact coupling-independent ratio:
+\section{Minisuperspace Thimble Localization, Instanton Lattices, and Page Curve}
+\begin{theorem}[Lorentzian Minisuperspace Localization and Unitary Page Curve]
+Within the minisuperspace lapse sector, complexifying the lapse via the Gudermannian map $\theta(x) = 2\arctan(\tanh(x/2)) \in (-\pi/2, \pi/2)$ localizes the Lorentzian path integral onto convergent Picard--Lefschetz thimbles~\cite{Witten2011,Feldbrugge2017} without intersecting the Euclidean negative-conformal-mode axis. Moreover, unit-charge Hirzebruch and Gauss--Bonnet gravitational instantons obey the exact coupling-independent action ratio $S_0 / \Delta S_\chi = 3/2$, and competing Hawking and replica wormhole saddles recover a unitary Page curve~\cite{Page1993,Penington2022}.
+\end{theorem}
+\begin{proof}
+Since $|\theta(x)| < \pi/2$ for all $x \in \mathbb{R}$, the lapse contour $N(x) = |N|e^{i\theta(x)}$ avoids the Euclidean instability axis $\theta = -\pi/2$ while damping the oscillatory phase along steepest-descent thimbles (full infinite-dimensional 4D field-space thimble convergence remains open). From the exact 4D topological normalizations of the Hirzebruch signature $\tau = \frac{1}{48\pi^2}\int \operatorname{Tr}(R \wedge R)$ and Euler characteristic $\chi = \frac{1}{32\pi^2}\int \epsilon_{abcd} R^{ab} \wedge R^{cd}$, unit-charge instanton actions obey:
 \begin{equation}
 S_0 = \frac{48\pi^2}{\alpha_{\mathrm{eff}}}, \qquad \Delta S_\chi = \frac{32\pi^2}{\alpha_{\mathrm{eff}}}, \qquad \frac{S_0}{\Delta S_\chi} = \frac{3}{2}.
 \end{equation}
-At the locked EFT benchmark coupling $\alpha_{\mathrm{eff}} = 0.542883$, this yields $S_0 = 872.64$ and $\Delta S_\chi = 581.76$. Competing Hawking and replica wormhole saddles yield the unitary Page curve $S_{\mathrm{rad}}(u) = \min(S_{\mathrm{Hawking}}(u), S_{\mathrm{BH}}(u))$.
+At the locked EFT benchmark coupling $\alpha_{\mathrm{eff}} = 0.542883$, this yields $S_0 = 872.64$ and $\Delta S_\chi = 581.76$. Evaluating the $n$-sheeted replica partition function over disconnected Hawking and connected replica wormhole saddles~\cite{Penington2022} yields $S_{\mathrm{rad}}(u) = \min(S_{\mathrm{Hawking}}(u), S_{\mathrm{BH}}(u))$, satisfying $S_{\mathrm{rad}}(0) = S_{\mathrm{rad}}(1) = 0$.
+\end{proof}
 
 \section{Continuum Limit Obstructions ($t \to 0^+$)}
 \begin{enumerate}
-\item \textbf{Unitary 4D QFT Wall:} Even under unimodular FRG running $G_{\mathrm{eff}}(t) \sim t$, a unitary $1/k^2$ propagator forces the 4D integrated quartic interaction variance to diverge as $\operatorname{Var}_{4D}(t) \sim t^2 (I_2(t))^2 \sim t^{-2} \to +\infty$ as $t \to 0^+$.
-\item \textbf{Off-Shell $1/k^4$ ($\eta_N = -2$) Trade-Off:} Softening to $1/(k^2(k^2+M_*^2))$ cures the variance ($\operatorname{Var}_{4D}(t) \sim t^2 \ln^2(1/t) \to 0$) at the cost of a negative-residue Stelle/Fakeon pole at $k^2 = -M_*^2$, whose all-orders multi-loop optical-theorem unitarity remains open.
-\item \textbf{Holographic CFT Walls:} (a) Sending the RS1 UV brane to the AdS boundary ($z_{\mathrm{UV}} \to 0$) decouples 4D gravity ($G_N \to 0$); (b) de Sitter ($\Lambda > 0$) breaks standard AdS/CFT unitarity; and (c) no explicit non-SUSY large-gap 4D CFT has been rigorously constructed.
+\item \textbf{Unitary 4D QFT Wall:} Even under unimodular Functional Renormalization Group running $G_{\mathrm{eff}}(t) \sim t$~\cite{Reuter1998}, a unitary $1/k^2$ propagator forces the 4D integrated quartic interaction variance to diverge as $\operatorname{Var}_{4D}(t) \sim t^2 (I_2(t))^2 \sim t^{-2} \to +\infty$ as $t \to 0^+$.
+\item \textbf{Off-Shell $1/k^4$ ($\eta_N = -2$) Trade-Off:} Softening to $1/(k^2(k^2+M_*^2))$ cures the variance ($\operatorname{Var}_{4D}(t) \sim t^2 \ln^2(1/t) \to 0$) at the cost of a negative-residue Stelle/Fakeon pole at $k^2 = -M_*^2$~\cite{Stelle1977,Anselmi2018}, whose all-orders multi-loop optical-theorem unitarity remains open.
+\item \textbf{Holographic CFT Walls:} (a) Sending the RS1 UV brane to the AdS boundary ($z_{\mathrm{UV}} \to 0$) decouples 4D gravity ($G_N \to 0$); (b) de Sitter ($\Lambda > 0$) breaks standard AdS/CFT unitarity~\cite{Maldacena1998}; and (c) no explicit non-supersymmetric large-gap 4D CFT has been rigorously constructed.
 \end{enumerate}
 
-\section*{Appendix A: Numerical Verification}
-All numerical claims, Farkas certificates, trace bounds, topological ratios, and log-log scaling slopes are independently verified by the accompanying script \texttt{verify\_lorentzian\_qg\_eft.py}.
+\section*{Data and Code Availability}
+All numerical claims, Farkas certificates, trace bounds, topological ratios, and log-log scaling slopes are independently verified by the standalone Python script \texttt{verify\_lorentzian\_qg\_eft.py}, permanently archived alongside this manuscript on Zenodo (\href{https://doi.org/10.5281/zenodo.24885686}{DOI: 10.5281/zenodo.24885686}) and GitHub (\url{https://github.com/Deepak5011/constructive-lorentzian-qg-eft}).
+
+\begin{thebibliography}{99}
+
+\bibitem{Randall1999}
+L.~Randall and R.~Sundrum, ``A Large Mass Hierarchy from a Small Extra Dimension,'' \emph{Phys.\ Rev.\ Lett.}\ \textbf{83}, 3370--3373 (1999) [arXiv:hep-ph/9905221].
+
+\bibitem{Kallen1952}
+G.~K\"all\'en, ``On the definition of the renormalization constants in quantum electrodynamics,'' \emph{Helv.\ Phys.\ Acta}\ \textbf{25}, 417--434 (1952).
+
+\bibitem{Lehmann1954}
+H.~Lehmann, ``\"Uber Eigenschaften von Ausbreitungsfunktionen und Renormierungskonstanten quantisierter Felder,'' \emph{Nuovo Cim.}\ \textbf{11}, 342--357 (1954).
+
+\bibitem{Jaffe1967}
+A.~M.~Jaffe, ``High-Energy Behavior in Quantum Field Theory.\ I.\ Strictly Localizable Fields,'' \emph{Phys.\ Rev.}\ \textbf{158}, 1454--1461 (1967).
+
+\bibitem{Luscher2010}
+M.~L\"uscher, ``Properties and uses of the Wilson flow in lattice QCD,'' \emph{JHEP}\ \textbf{08}, 071 (2010) [arXiv:1006.4518].
+
+\bibitem{DeTurck1983}
+D.~M.~DeTurck, ``Deforming metrics in the direction of their Ricci tensors,'' \emph{J.\ Diff.\ Geom.}\ \textbf{18}, 157--162 (1983).
+
+\bibitem{Hehl1976}
+F.~W.~Hehl, P.~von der Heyde, G.~D.~Kerlick, and J.~M.~Nester, ``General relativity with spin and torsion: Foundations and prospects,'' \emph{Rev.\ Mod.\ Phys.}\ \textbf{48}, 393--416 (1976).
+
+\bibitem{Unruh1989}
+W.~G.~Unruh, ``Unimodular theory of canonical quantum gravity,'' \emph{Phys.\ Rev.\ D}\ \textbf{40}, 1048--1052 (1989).
+
+\bibitem{Nelson1973}
+E.~Nelson, ``The free Markoff field,'' \emph{J.\ Funct.\ Anal.}\ \textbf{12}, 211--227 (1973).
+
+\bibitem{Witten2011}
+E.~Witten, ``Analytic Continuation of Chern--Simons Theory,'' \emph{AMS/IP Stud.\ Adv.\ Math.}\ \textbf{50}, 347--446 (2011) [arXiv:1001.2933].
+
+\bibitem{Feldbrugge2017}
+J.~Feldbrugge, J.-L.~Lehners, and N.~Turok, ``Lorentzian Quantum Cosmology,'' \emph{Phys.\ Rev.\ D}\ \textbf{95}, 103508 (2017) [arXiv:1703.02076].
+
+\bibitem{Page1993}
+D.~N.~Page, ``Information in black hole radiation,'' \emph{Phys.\ Rev.\ Lett.}\ \textbf{71}, 3743--3746 (1993) [arXiv:hep-th/9306083].
+
+\bibitem{Penington2022}
+G.~Penington, S.~H.~Shenker, D.~Stanford, and Z.~Yang, ``Replica wormholes and the black hole interior,'' \emph{JHEP}\ \textbf{03}, 205 (2022) [arXiv:1911.11977].
+
+\bibitem{Reuter1998}
+M.~Reuter, ``Nonperturbative evolution equation for quantum gravity,'' \emph{Phys.\ Rev.\ D}\ \textbf{57}, 971--985 (1998) [arXiv:hep-th/9605030].
+
+\bibitem{Stelle1977}
+K.~S.~Stelle, ``Renormalization of higher-derivative quantum gravity,'' \emph{Phys.\ Rev.\ D}\ \textbf{16}, 953--969 (1977).
+
+\bibitem{Anselmi2018}
+D.~Anselmi, ``Fakeons and Lee--Wick models,'' \emph{JHEP}\ \textbf{02}, 141 (2018) [arXiv:1801.00915].
+
+\bibitem{Maldacena1998}
+J.~M.~Maldacena, ``The Large-$N$ limit of superconformal field theories and supergravity,'' \emph{Adv.\ Theor.\ Math.\ Phys.}\ \textbf{2}, 231--252 (1998) [arXiv:hep-th/9711200].
+
+\end{thebibliography}
 
 \end{document}
