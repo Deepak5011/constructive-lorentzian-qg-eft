@@ -59,8 +59,10 @@ def verify_sec2_nogo_farkas() -> None:
     k2 = 100.0
     m_max2 = 10.0
     Z_IR = 1.0
-    kl_lower = Z_IR * (k2 / (k2 + m_max2))  # 0.909091
-    jaffe_upper = 4.54e-5
+    alpha = 0.2036  # Consistent Jaffe sub-exponential index (alpha < 1/2)
+
+    kl_lower = Z_IR * (k2 / (k2 + m_max2))       # 0.909091
+    jaffe_upper = float(np.exp(-(k2**alpha)))    # 0.077780 at alpha = 0.2036
 
     A_ub = np.array([[-1.0], [1.0]])
     b_ub = np.array([-kl_lower, jaffe_upper])
@@ -71,17 +73,19 @@ def verify_sec2_nogo_farkas() -> None:
     bT_y = float(np.dot(b_ub, y_dual))
     duality_gap = abs((kl_lower - jaffe_upper) + bT_y)
 
+    print(f"Jaffe Index alpha (< 1/2)                 :  {alpha:.4f}")
     print(f"Kallen-Lehmann Lower Bound (Z_IR = 1)     >= {kl_lower:.6f}")
-    print(f"Jaffe Sub-Exponential Upper Bound         <= {jaffe_upper:.6e}")
+    print(f"Jaffe Upper Bound exp(-(k^2)^alpha)       <= {jaffe_upper:.6f}")
     print(f"Primal LP Status (Must be Infeasible)     :  {res.message}")
     print(f"Farkas Dual Check A^T y >= 0              :  {AT_y:.6f}")
     print(f"Farkas Certificate b^T y < 0              :  {bT_y:.6f}")
     print(f"Strong Duality Gap                        :  {duality_gap:.6e}")
 
     assert not res.success
+    assert f"{jaffe_upper:.6f}" == "0.077780"
+    assert f"{bT_y:.6f}" == "-0.831311"
     assert AT_y >= -1e-12 and bT_y < 0.0 and duality_gap < 1e-12
 
-    alpha = 0.2036
     branch_jump = abs(np.exp(1j * np.pi * alpha) - np.exp(-1j * np.pi * alpha))
     analytic_jump = 2.0 * np.sin(np.pi * alpha)
     print(f"Branch-Cut Jump |(-1+i0)^a - (-1-i0)^a|   :  {branch_jump:.4f} (Exact: {analytic_jump:.4f})")
@@ -90,7 +94,7 @@ def verify_sec2_nogo_farkas() -> None:
 
 
 def verify_sec3_theorem1() -> None:
-    print_header("SECTION 3: THEOREM 1 (HERGLOTZ POSITIVITY & BACKGROUND-FIELD FLOW TRACE)")
+    print_header("SECTION 3: THEOREM 1 (HERGLOTZ POSITIVITY & POINTWISE FLOW COVARIANCE)")
 
     T_IR_TeV = 1.50
     n_modes = np.arange(0, 10)
@@ -103,13 +107,13 @@ def verify_sec3_theorem1() -> None:
     print("Herglotz-Nevanlinna Check (3 UHP points)  :  Im(G(z))/Im(z) > 0 (Ghost-free)")
 
     m_ir2 = 1e-4
-    print("\nBackground-Field Flowed Trace Tr(C_t) vs. Analytic Bound 1/(32*pi^2*t):")
+    print("\nPointwise Covariance C_t(0) = Tr_Lambda(C_t)/Vol(Lambda) vs. 1/(32*pi^2*t):")
     for t in [1.0, 0.1, 0.01, 1e-4]:
         integrand = lambda k: (k**3 / (8.0 * np.pi**2)) * np.exp(-2.0 * t * k**2) / (k**2 + m_ir2)
-        tr_ct, _ = quad(integrand, 0.0, np.inf, limit=200)
+        c_t0, _ = quad(integrand, 0.0, np.inf, limit=200)
         analytic_bound = 1.0 / (32.0 * (np.pi**2) * t)
-        print(f"  t = {t:8.4f} | Tr(C_t) = {tr_ct:12.6e} <= Bound = {analytic_bound:12.6e}")
-        assert np.isfinite(tr_ct) and 0.0 < tr_ct <= analytic_bound * (1.0 + 1e-9)
+        print(f"  t = {t:8.4f} | C_t(0) = {c_t0:12.6e} <= Bound = {analytic_bound:12.6e}")
+        assert np.isfinite(c_t0) and 0.0 < c_t0 <= analytic_bound * (1.0 + 1e-9)
 
     print("[PASS] Section 3 Theorem 1 verified.")
 
@@ -138,15 +142,15 @@ def verify_sec4_theorem2() -> None:
     assert rel_err < 1e-12
 
     d, p, t_fixed = 4, 6.0, 1.0
-    tr_ct_bound = 1.0 / (32.0 * (np.pi**2) * t_fixed)
-    Lp_moment_bound = ((p - 1.0) ** (d / 2.0)) * (tr_ct_bound**2)
+    c_t0_bound = 1.0 / (32.0 * (np.pi**2) * t_fixed)
+    Lp_moment_bound = ((p - 1.0) ** (d / 2.0)) * (c_t0_bound**2)
     print(f"Fixed-t Nelson L^6 Moment Bound (d=4)     :  {Lp_moment_bound:.4e} < infinity")
     assert np.isfinite(Lp_moment_bound) and Lp_moment_bound > 0.0
     print("[PASS] Section 4 Theorem 2 verified.")
 
 
 def verify_sec5_theorem3() -> None:
-    print_header("SECTION 5: THEOREM 3 (MINISUPERSPACE THIMBLE, 3/2 RATIO & PAGE CURVE)")
+    print_header("SECTION 5: THEOREM 3 (MINISUPERSPACE THIMBLE & 3/2 TOPOLOGICAL RATIO)")
 
     x_grid = np.linspace(-15.0, 15.0, 1001)
     gd_vals = 2.0 * np.arctan(np.tanh(x_grid / 2.0))
@@ -154,11 +158,11 @@ def verify_sec5_theorem3() -> None:
     print(f"Minisuperspace Gudermannian Max |theta|   :  {max_angle:.6f} < pi/2 ({np.pi/2:.6f})")
     assert max_angle < np.pi / 2.0
 
-    alpha_eff = 0.542883
+    alpha_eff = 0.542883  # Illustrative benchmark coupling
     S0_hirzebruch = 48.0 * (np.pi**2) / alpha_eff
     dS_gauss_bonnet = 32.0 * (np.pi**2) / alpha_eff
     ratio = S0_hirzebruch / dS_gauss_bonnet
-    print(f"Effective Instanton Coupling alpha_eff    :  {alpha_eff:.6f}")
+    print(f"Illustrative Benchmark Coupling alpha_eff :  {alpha_eff:.6f}")
     print(f"Derived Hirzebruch Action S_0             :  {S0_hirzebruch:.2f} (exact: {S0_hirzebruch:.4f})")
     print(f"Derived Gauss-Bonnet Shift Delta S_chi    :  {dS_gauss_bonnet:.2f} (exact: {dS_gauss_bonnet:.4f})")
     print(f"Exact Topological Ratio S_0 / Delta S_chi :  {ratio:.6f} (Exact 3/2)")
@@ -170,7 +174,7 @@ def verify_sec5_theorem3() -> None:
     S_BH_0 = 100.0
     S_rad = np.minimum(2.0 * S_BH_0 * u, S_BH_0 * (1.0 - u))
     u_page = u[np.argmax(S_rad)]
-    print(f"Page Curve Unitarity S(0), S(1)           :  {S_rad[0]:.2f}, {S_rad[-1]:.2f} (u_Page = {u_page:.4f})")
+    print(f"Toy Page Curve Check S(0), S(1)           :  {S_rad[0]:.2f}, {S_rad[-1]:.2f} (u_Page = {u_page:.4f})")
     assert S_rad[0] == 0.0 and S_rad[-1] == 0.0
     print("[PASS] Section 5 Theorem 3 verified.")
 
@@ -180,6 +184,7 @@ def verify_sec6_continuum_obstructions(spine: dict) -> None:
 
     t_grid = np.array([1e-1, 3e-2, 1e-2, 3e-3, 1e-3])
 
+    # 1. Unitary 1/k^2 propagator with 2-derivative gravitational vertex (k^2 / k^2 = 1)
     var_unitary = []
     for t in t_grid:
         I2, _ = quad(lambda k: (k**3 / (8.0 * np.pi**2)) * np.exp(-2.0 * t * k**2), 0.0, np.inf)
@@ -189,22 +194,30 @@ def verify_sec6_continuum_obstructions(spine: dict) -> None:
     print(f"Unitary 1/k^2 Var_4D(t) Log-Log Slope     :  {slope_unitary:.6f} (Expected: -2.000000)")
     assert abs(slope_unitary - (-2.0)) < 1e-4
 
-    m_ir = 1.0
-    var_k4 = []
+    # 2. Consistent 2-derivative power counting for softened 1/k^4 Stelle/Fakeon propagator:
+    #    k^2 * [M_*^2 / (k^2 * (k^2 + M_*^2))] = M_*^2 / (k^2 + M_*^2)
+    M_star = 1.0
+    var_stelle = []
     for t in t_grid:
-        I4, _ = quad(
-            lambda k: (k**3 / (8.0 * np.pi**2)) * np.exp(-2.0 * t * k**2) / ((k**2 + m_ir**2) ** 2),
+        I_stelle, _ = quad(
+            lambda k: (k**3 / (8.0 * np.pi**2)) * (M_star**2 / (k**2 + M_star**2)) * np.exp(-2.0 * t * k**2),
             0.0,
             np.inf,
         )
-        var_k4.append((t**2) * (I4**2))
-    print(f"Off-Shell 1/k^4 Var_4D(1e-1 -> 1e-3)      :  {var_k4[0]:.4e} -> {var_k4[-1]:.4e} (Converges -> 0)")
-    assert var_k4[-1] < var_k4[0]
+        var_stelle.append((t**2) * (I_stelle**2))
+    asymptotic_O1 = ((M_star**2) / (32.0 * (np.pi**2))) ** 2
+    print(f"Consistent 1/k^4 Var_4D(1e-1 -> 1e-3)     :  {var_stelle[0]:.4e} -> {var_stelle[-1]:.4e}")
+    print(f"Asymptotic O(1) Limit (M_*^2 / 32pi^2)^2  :  {asymptotic_O1:.4e} (Finite O(1))")
+    assert abs(var_stelle[-1] - asymptotic_O1) / asymptotic_O1 < 0.05
 
-    res_fakeon = -1.0
-    print(f"Stelle/Fakeon Pole (k^2 = -M_*^2) Residue :  {res_fakeon:+.4f} < 0")
-    assert res_fakeon < 0.0
+    # Numerical pole-residue limit: lim_{eps -> 0} eps * G(-M_*^2 + eps)
+    G_stelle = lambda s: (M_star**2) / (s * (s + M_star**2))
+    eps = 1e-9
+    res_fakeon = eps * G_stelle(-(M_star**2) + eps)
+    print(f"Stelle/Fakeon Pole Residue (Pole Limit)   :  {res_fakeon:+.6f} < 0")
+    assert abs(res_fakeon - (-1.0)) < 1e-6
 
+    # 3. RS1 UV brane decoupling trap
     k = spine["k"]
     M_5 = spine["M_5"]
     z_IR = np.exp(spine["k_pi_rc"]) / k
