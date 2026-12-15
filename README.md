@@ -1,50 +1,55 @@
-# Constructive Lorentzian Quantum Gravity as a Flowed Effective Field Theory
+# A Gradient-Flowed Effective Field Theory Approach to Lorentzian Quantum Gravity
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885686.svg)](https://doi.org/10.5281/zenodo.24885686)
+[![Preprint DOI](https://img.shields.io/badge/Zenodo%20Preprint-10.5281%2Fzenodo.25012092-blue)](https://doi.org/10.5281/zenodo.25012092)
+[![Software DOI](https://img.shields.io/badge/Zenodo%20Software-10.5281%2Fzenodo.24885686-green)](https://doi.org/10.5281/zenodo.24885686)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0003--0272--1151-A6CE39)](https://orcid.org/0009-0003-0272-1151)
 
-**Author:** Deepak Kumar (`Deepak5011`) | ORCID: [0009-0003-0272-1151](https://orcid.org/0009-0003-0272-1151)  
-**Affiliation:** Independent Researcher, Ranchi, India  
-**Subject Classification:** `hep-th` (Primary), `math-ph`, `gr-qc`  
-**Status:** Submitted to *Classical and Quantum Gravity* (IOP Publishing), December 2026
+**Author:** Deepak Kumar (Independent Researcher, Ranchi, Jharkhand, India)  
+**Full Title:** *A Gradient-Flowed Effective Field Theory Approach to Lorentzian Quantum Gravity: Spectral Obstructions, Unimodular Polynomialization, and Minisuperspace Localization*
+
+---
 
 ## Overview
-This repository contains the standalone LaTeX manuscript and numerical verification suite for **Constructive Lorentzian Quantum Gravity as a Flowed Effective Field Theory: Unimodular Polynomialization, Picard–Lefschetz Localization, and Continuum Obstructions**.
 
-The work constructs a mathematically rigorous, unitary Lorentzian Quantum Gravity Effective Field Theory (EFT) valid up to a fixed ultraviolet gradient-flow scale $t \ge M_5^{-2}$ ($M_5 = 8.9718 \times 10^{17}\text{ GeV}$), while proving sharp functional-analytic obstructions to taking the $t \to 0^+$ continuum limit within standard 4D local quantum field theory.
+This repository contains the revised manuscript (`v2`) and standalone numerical verification suite analyzing a unitary Lorentzian Effective Field Theory (EFT) of four-dimensional quantum gravity regularized at a finite Wilson gradient-flow scale $t \ge M_5^{-2}$ ($M_5 = 8.9718 \times 10^{17}\,\mathrm{GeV}$), alongside sharp functional-analytic, spectral, and holographic obstructions to taking the $t \to 0^+$ continuum limit within local 4D quantum field theory.
+
+### Key Results Verified
+1. **Spectral Positivity vs. Jaffe Regulators (Section 2):** Proves that Källén–Lehmann spectral positivity ($\rho_{\mathrm{grav}} \ge 0$) and Jaffe sub-exponential UV damping ($\alpha < 1/2$) cannot simultaneously hold on the same bare graviton propagator, complete with a Farkas linear-programming infeasibility certificate and branch-cut discontinuity check.
+2. **Flowed Nuclear Measure & 5D Warped Spine (Section 3):** Establishes Herglotz–Nevanlinna ghost-freedom in the 5D Randall–Sundrum bulk and proves that Wilson gradient flow yields a trace-class Bochner–Minlos covariance on the physical transverse-traceless spin-2 sector with pointwise bound $C_t(0) \le (32\pi^2 t)^{-1}$ for all $t > 0$.
+3. **Unimodular ECSK Polynomialization & Minisuperspace Localization (Sections 4–5):** Formulates gravitational interactions via the degree-4 Unimodular Einstein–Cartan–Sciama--Kibble (UECSK) action—proving trace-free vacuum decoupling, a $w_S = +1$ Cartan spin-torsion bounce, and fixed-$t$ Nelson $L^p$ moment integrability—while regulating the minisuperspace lapse integral via a bounded-phase Gudermannian contour and establishing the exact $S_0 / \Delta S_\chi = 3/2$ instanton action ratio.
+4. **Continuum Obstructions as $t \to 0^+$ (Section 6):** Derives the $\operatorname{Var}_{4D}(t) \sim t^{-2}$ variance divergence for unitary $1/k^2$ propagators under running gravitational coupling, the negative-residue Stelle/Fakeon pole trade-off under off-shell $1/k^4$ softening, and holographic CFT boundary-decoupling/unitarity walls.
+
+---
 
 ## Repository Contents
-- `constructive_lorentzian_qg_eft.tex` — Complete, self-contained LaTeX manuscript.
-- `constructive_lorentzian_qg_eft.pdf` — Compiled manuscript PDF.
-- `verify_lorentzian_qg_eft.py` — Standalone Python verification suite (`numpy`, `scipy`) validating all derivations, bounds, and scaling laws.
-- `CITATION.bib` — BibTeX citation metadata for Zenodo / journal reference.
 
-## Quick Verification
+* `gradient_flowed_lorentzian_qg_eft.tex` — Revised (`v2`) self-contained LaTeX source manuscript.
+* `gradient_flowed_lorentzian_qg_eft.pdf` — Compiled PDF of the revised (`v2`) manuscript.
+* `verify_lorentzian_qg_eft.py` — Standalone Python verification suite checking all analytical bounds, linear-programming dual certificates, and scaling exponents.
+* `citation.bib` — BibTeX entries for citing the preprint and software archive.
+
+---
+
+## Running the Verification Suite
+
+### Requirements
+* Python 3.8+
+* `numpy`
+* `scipy`
+
+### Execution
 ```bash
 pip install numpy scipy
 python verify_lorentzian_qg_eft.py
 ```
 
-All 6 verification modules pass with zero errors:
-1. **Section 1 (5D Warped EFT Parameter Spine):** CODATA/PDG lock ($M_{\text{Pl}} = 2.43532 \times 10^{18}\text{ GeV}$, $\tilde{c} = k/M_{\text{Pl}} = 0.05$, $T_{\text{IR}} = 1.50\text{ TeV}$) uniquely determines $k = 1.2177 \times 10^{17}\text{ GeV}$, $k\pi r_c = 32.0277$, $M_5 = 8.9718 \times 10^{17}\text{ GeV}$, and $t_{\min} = M_5^{-2} \approx 1.2423 \times 10^{-36}\text{ GeV}^{-2}$.
-2. **Section 2 (No-Go Theorem — Unitarity vs. Jaffe Regulators):** Unbounded spectral support ($Z_{\text{IR}} = 1$, $\alpha = 0.2036 < 1/2$) gives $k^2 G_{\text{KL}}(100) \ge 0.909091$ vs. $k^2 C_{\text{Jaffe}}(100) \le 0.077780$, Farkas dual certificate $b^T y = -0.831311 < 0$ (strong duality gap $= 0.0$), and non-vanishing branch-cut jump $2\sin(\pi\alpha) = 1.1938 \ne 0$.
-3. **Section 3 (Theorem 1 — Flowed Nuclear Measure):** Herglotz–Nevanlinna ghost-freedom ($\operatorname{Im}G(z)/\operatorname{Im}(z) > 0$) in the 5D warped bulk and background-field Wilson gradient flow pointwise covariance (trace per unit 4-volume) bound $C_t(0) = \operatorname{Tr}_\Lambda(C_t)/\operatorname{Vol}(\Lambda) \le (32\pi^2 t)^{-1} < \infty$ on $\mathcal{S}'(\mathbb{R}^4)$.
-4. **Section 4 (Theorem 2 — UECSK Polynomialization):** First-order degree-4 UECSK action, exact trace-free vacuum decoupling, $w_S = +1$ Cartan spin-torsion bounce, and fixed-$t$ Nelson $L^p$ moment integrability (noting why indefinite quartic interactions preclude Euclidean $\exp(-V_t) \in L^1$ convergence).
-5. **Section 5 (Theorem 3 — Minisuperspace Thimble Localization):** Gudermannian lapse contour ($|\theta(x)| < \pi/2$), exact coupling-independent Hirzebruch/Gauss–Bonnet instanton ratio $S_0/\Delta S_\chi = 48\pi^2/32\pi^2 = 3/2$ ($S_0 = 872.64$, $\Delta S_\chi = 581.76$ at the illustrative benchmark $\alpha_{\text{eff}} = 0.542883$), and toy replica-wormhole Page curve consistency check ($S_{\text{rad}}(0) = S_{\text{rad}}(1) = 0$).
-6. **Section 6 (Continuum Limit Obstructions as $t \to 0^+$):** Unitary $1/k^2$ $\operatorname{Var}_{4D}(t)$ log-log slope $= -2.000000$; consistent two-derivative off-shell $1/k^4$ softening yielding finite $\mathcal{O}(1)$ variance $(M_*^2/32\pi^2)^2$ at the cost of a Stelle/Fakeon negative-residue pole ($-1.0$); and holographic CFT walls (RS1 UV-brane decoupling $G_N \to 0$, de Sitter $\Lambda > 0$ AdS/CFT unitarity breaking, and open non-SUSY large-gap 4D CFT construction).
+All assertions across Sections 1–6 pass with zero errors.
 
-## Data and Code Availability
-This repository is permanently archived on Zenodo: [https://doi.org/10.5281/zenodo.24885686](https://doi.org/10.5281/zenodo.24885686).
+---
 
 ## Citation
-```bibtex
-@misc{Kumar2026ConstructiveLorentzianQG,
-  author       = {Kumar, Deepak},
-  title        = {{Constructive Lorentzian Quantum Gravity as a Flowed Effective Field Theory: Unimodular Polynomialization, Picard--Lefschetz Localization, and Continuum Obstructions}},
-  month        = dec,
-  year         = 2026,
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.24885686},
-  url          = {[https://doi.org/10.5281/zenodo.24885686](https://doi.org/10.5281/zenodo.24885686)},
-  note         = {Submitted to Classical and Quantum Gravity; standalone manuscript and Python verification suite}
-}
-```
+
+If you use this manuscript or verification code in your research, please cite the archived Zenodo records (see `citation.bib`):
+
+* **Preprint:** D. Kumar, *A Gradient-Flowed Effective Field Theory Approach to Lorentzian Quantum Gravity: Spectral Obstructions, Unimodular Polynomialization, and Minisuperspace Localization*, Zenodo (2026), DOI: [`10.5281/zenodo.25012092`](https://doi.org/10.5281/zenodo.25012092).
+* **Software:** D. Kumar, `verify_lorentzian_qg_eft.py`: Numerical Verification Suite for Lorentzian Quantum Gravity EFT, Zenodo (2026), DOI: [`10.5281/zenodo.24885686`](https://doi.org/10.5281/zenodo.24885686).
