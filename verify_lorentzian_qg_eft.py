@@ -3,8 +3,7 @@
 verify_lorentzian_qg_eft.py
 ---------------------------
 Standalone Numerical Verification Suite for:
-"Constructive Lorentzian Quantum Gravity as a Flowed Effective Field Theory:
-Unimodular Polynomialization, Picard-Lefschetz Localization, and Continuum Obstructions"
+"A Gradient-Flowed Effective Field Theory Approach to Lorentzian Quantum Gravity"
 
 Author: Deepak Kumar (GitHub: Deepak5011)
 Dependencies: numpy, scipy
